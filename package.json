@@ -1,0 +1,87 @@
+{
+  "name": "solidity-language-support",
+  "displayName": "Solidity Language - Compiler & Snippets",
+  "description": "Comprehensive Solidity language support: syntax highlighting, code completion, linting, snippets, and error diagnostics.",
+  "version": "1.8.3",
+  "icon": "icon.png",
+  "author": "Echelon Studios",
+  "publisher": "EchelonStudios",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "*"
+  ],
+  "dependencies": {
+    "@solidity-parser/parser": "^0.20.2",
+    "crypto": "^1.0.1",
+    "node-fetch": "^2.7.0",
+    "prettier": "^3.6.2",
+    "solc": "^0.8.30",
+    "solhint": "^6.0.1"
+  },
+  "keywords": [
+    "solidity",
+    "ethereum",
+    "smart contracts",
+    "blockchain",
+    "evm",
+    "sol",
+    "hardhat",
+    "truffle",
+    "remix",
+    "solidity extension",
+    "solidity snippets",
+    "solidity compiler",
+    "solidity linter",
+    "vscode solidity",
+    "solidity language support"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "solidity",
+        "aliases": [
+          "Solidity",
+          "sol"
+        ],
+        "extensions": [
+          ".sol"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "solidity",
+        "scopeName": "source.solidity",
+        "path": "./syntaxes/solidity.json"
+      },
+      {
+        "language": "solidity",
+        "scopeName": "markdown.solidity.codeblock",
+        "path": "./syntaxes/solidity-markdown-injection.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.solidity": "solidity"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "solidity",
+        "path": "./snippets/solidity.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "webpack": "^5.101.3",
+    "webpack-cli": "^6.0.1"
+  }
+}
